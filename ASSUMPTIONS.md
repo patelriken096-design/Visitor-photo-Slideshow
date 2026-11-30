@@ -1,0 +1,21 @@
+# Assumptions
+
+- **Identity:** A visitor is recognized by a case-insensitive, whitespace-normalized name. The app does not use facial recognition or require an account, so names are the only return-visit key.
+- **Name collision:** Different people with the same exact name are treated as the same visitor because no stronger identity source is available. A kiosk operator should suggest a name or initials plus a shared surname only when needed to distinguish repeat visitors.
+- **Privacy consent:** Submission requires an explicit checkbox confirming permission to display the selected photos publicly. No photo is accepted into the slideshow until that checkbox is selected.
+- **Public-display notice:** Consent copy warns visitors that photos and names may appear on a public screen and advises against use of sensitive or unwanted-to-share photos.
+- **Concurrent uploads:** Submissions are accepted one at a time through the kiosk modal and processed in a FIFO queue. Each visitor's name and photos are written serially so rapid submissions do not race or overwrite one another.
+- **Name prompt:** Every upload action opens a name prompt, so each check-in asks the visitor for their name and photos.
+- **Upload timing:** The slideshow starts immediately after at least one valid photo finishes being stored. Additional photos are added to the in-memory queue as they are uploaded.
+- **Previously submitted photos:** When a recognized name matches an existing visitor, all previously saved photos are included in the slideshow along with the newly uploaded photos.
+- **Photo duration:** The default display duration is 8 seconds per photo. The sidebar lets the kiosk operator choose 5, 8, 12, or 15 seconds.
+- **Queue order:** Photos are shown newest-first until Shuffle Photos is enabled. Shuffle randomizes all available photos.
+- **Supported formats:** JPEG, PNG, and WebP are accepted. Individual files larger than 20 MB are rejected. A submission is limited to 20 photos or 100 MB total, whichever is reached first.
+- **Rejected files:** Unsupported formats, oversized files, and excess batch files are not added to the queue, and a visible toast explains the rejection.
+- **Local storage:** Photos and visitor metadata are stored in the browser's IndexedDB on the specific computer or smart-TV browser. They do not sync across devices or browsers.
+- **Persistence:** Browser data may be cleared by private browsing, kiosk reset, browser settings, or storage pressure; the app does not promise permanent archival storage.
+- **Privacy:** The app provides no server-side backup or analytics. It is intended for a controlled, in-person kiosk and should display a clear privacy notice where a location requires one.
+- **Today count:** The sidebar count includes every visitor record, not a date-derived visit count. The UI wording is a product label and the app does not create separate visit timestamps.
+- **Display:** The app assumes a modern desktop or smart-TV browser supports IndexedDB, full-screen mode, and the native image/video browser APIs.
+- **Smart TV:** The keyboard or touch interface depends on the TV browser. Full-screen is activated with the on-screen control or browser-specific full-screen gesture.
+- **No user-supplied copy:** Visitor names and local photo metadata are the only user-submitted content; the app does not send them to an AI or external service.

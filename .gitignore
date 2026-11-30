@@ -1,0 +1,15 @@
+# Local browser or editor state
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Generated dependencies and reports
+node_modules/
+coverage/
+playwright-report/
+test-results/

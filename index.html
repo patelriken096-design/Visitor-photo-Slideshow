@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome Wall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=100,200,300,400,500,600,700,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="display-panel" id="displayPanel" aria-label="Photo slideshow">
+      <header class="display-header">
+        <div class="brand"><span class="brand-mark"></span>WELCOME WALL</div>
+        <div class="live-status"><span></span><b id="visitorCount">0</b> visitors today</div>
+      </header>
+
+      <div class="slideshow" id="slideshow">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-orbit">
+            <span class="orbit-dot dot-a"></span>
+            <span class="orbit-dot dot-b"></span>
+            <div class="empty-icon">+</div>
+          </div>
+          <h1>Make yourself at home</h1>
+          <p>Join the wall and leave a little memory.</p>
+          <button class="primary-btn" id="openVisitorForm">Add your photos</button>
+        </div>
+
+        <img class="slide-image" id="slideImage" alt="Visitor memory" />
+        <div class="slide-shade"></div>
+        <div class="slide-caption" id="slideCaption">
+          <span class="caption-kicker">WELCOME BACK</span>
+          <h2 id="slideName">Alex Morgan</h2>
+        </div>
+        <div class="slide-progress" id="slideProgress"></div>
+      </div>
+
+      <footer class="display-footer">
+        <div class="clock" id="clock">10:24 AM</div>
+        <button class="icon-btn" id="fullscreenBtn" title="Full screen" aria-label="Enter full screen">
+          <span>⛶</span>
+        </button>
+      </footer>
+    </section>
+
+    <aside class="side-panel">
+      <section class="side-section visitor-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">LIVE WALL</span>
+            <h2>Visitors</h2>
+          </div>
+          <button class="small-btn" id="addVisitorBtn"><span>+</span> Add visitor</button>
+        </div>
+
+        <div class="visitor-list" id="visitorList"></div>
+      </section>
+
+      <section class="side-section settings-section">
+        <div class="section-heading compact">
+          <div>
+            <span class="eyebrow">DISPLAY</span>
+            <h2>Settings</h2>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <label for="durationSelect">Photo duration</label>
+            <span>Time for each memory</span>
+          </div>
+          <select id="durationSelect">
+            <option value="5000">5 seconds</option>
+            <option value="8000" selected>8 seconds</option>
+            <option value="12000">12 seconds</option>
+            <option value="15000">15 seconds</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <div>
+            <label for="shuffleToggle">Shuffle photos</label>
+            <span>Mix visitor memories</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="shuffleToggle" />
+            <span></span>
+          </label>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="visitorModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <section class="visitor-modal">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div class="modal-heading">
+        <span class="eyebrow">WELCOME</span>
+        <h2 id="modalTitle">Who's visiting?</h2>
+        <p>Enter your name and add a few photos.</p>
+      </div>
+
+      <form id="visitorForm">
+        <label class="field-label" for="visitorName">Your name</label>
+        <input class="text-input" id="visitorName" name="visitorName" autocomplete="name" placeholder="e.g. Maya Chen" required />
+
+        <label class="upload-zone" id="uploadZone" for="photoInput">
+          <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" multiple />
+          <div class="upload-symbol">↑</div>
+          <div>
+            <strong>Choose photos</strong>
+            <span>JPEG, PNG or WebP · up to 20 MB each</span>
+          </div>
+        </label>
+
+        <div class="photo-grid" id="photoPreview"></div>
+
+        <div class="consent-box">
+          <label class="consent-check">
+            <input type="checkbox" id="consentInput" />
+            <span>I have permission to share these photos, and I consent to their public display on this screen.</span>
+          </label>
+          <p>Photos are matched to future visits by the name you enter. On a shared or public device, avoid using a unique name or leave it visible for anyone using this kiosk.</p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="text-btn" id="cancelBtn">Cancel</button>
+          <button type="submit" class="primary-btn" id="submitBtn" disabled>Join the wall</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
